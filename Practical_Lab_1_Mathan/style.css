@@ -1,0 +1,182 @@
+/* =========================================
+   1. PEMBOLEH UBAH TEMA (Gaya SCSS dalam CSS)
+   ========================================= */
+:root {
+    --bg-body: #f1f5f9;
+    --bg-card: #ffffff;
+    --bg-subcard: #f8fafc;
+    --nav-bg: #0f172a;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --accent: #38bdf8;
+    --text-dark: #0f172a;
+    --text-body: #475569;
+    --border-color: #e2e8f0;
+    --radius: 10px;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+/* =========================================
+   2. TETAPAN ASAS (RESET & TYPOGRAPHY)
+   ========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-body);
+    line-height: 1.65;
+    padding: 20px;
+}
+
+/* =========================================
+   3. NAVIGASI GLOBAL (UNTUK SEMUA PAGE)
+   ========================================= */
+nav {
+    max-width: 850px;
+    margin: 0 auto 25px auto;
+    background-color: var(--nav-bg);
+    padding: 16px 25px;
+    border-radius: var(--radius);
+    display: flex;
+    gap: 24px;
+    box-shadow: var(--shadow);
+}
+
+nav a {
+    color: #f8fafc;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    transition: color 0.25s ease;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--accent);
+}
+
+/* =========================================
+   4. BEKAS UTAMA (CONTAINER)
+   ========================================= */
+main {
+    max-width: 850px;
+    margin: 0 auto;
+    background-color: var(--bg-card);
+    padding: 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+h1 {
+    color: var(--text-dark);
+    font-size: 28px;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+h2 {
+    color: var(--text-dark);
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+/* =========================================
+   5. HALAMAN HOME (PROFIL)
+   ========================================= */
+.profile-section {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.profile-img {
+    width: 170px;
+    height: 170px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 50%;
+    border: 4px solid var(--accent);
+    flex-shrink: 0;
+}
+
+.profile-info h2 {
+    color: var(--primary);
+}
+
+/* =========================================
+   6. HALAMAN EDUCATION, SKILLS & PROJECTS
+   ========================================= */
+.card {
+    background-color: var(--bg-subcard);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+}
+
+.card p:last-child {
+    margin-bottom: 0;
+}
+
+ul {
+    margin-left: 20px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+/* =========================================
+   7. HALAMAN CONTACT (BUTANG EMEL)
+   ========================================= */
+.email-btn {
+    display: inline-block;
+    background-color: var(--primary);
+    color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    margin-top: 8px;
+    transition: background-color 0.25s ease;
+}
+
+.email-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+/* =========================================
+   8. RESPONSIF (TELEFON PINTAR)
+   ========================================= */
+@media (max-width: 650px) {
+    nav {
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    main {
+        padding: 25px;
+    }
+
+    .profile-section {
+        flex-direction: column;
+        text-align: center;
+    }
+}
